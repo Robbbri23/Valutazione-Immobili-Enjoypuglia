@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enjoy Puglia | Valutazione immobile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +27,7 @@
   --r-sm:6px; --r-md:12px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{scroll-behavior:smooth;scroll-padding-top:120px;overflow-anchor:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--calce);color:var(--inchiostro);font-family:var(--body);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -141,9 +142,12 @@ table.t{border-collapse:collapse;width:100%;font-size:14px}
 .unit{display:flex;align-items:center;gap:2px}
 .unit em{font-style:normal;color:var(--testo-3);font-size:12.5px;padding-right:4px}
 .add{margin-top:12px}
+.tsog{display:grid;grid-template-columns:240px 240px 1fr;gap:16px 24px;margin:0 0 18px}
+.t tfoot tr.tsog-row td{font-weight:400;color:var(--testo-2);border-top:0;font-size:13px}
+@media (max-width:980px){.tsog{grid-template-columns:1fr 1fr}.tsog .hint{grid-column:1/-1}}
 
 /* grafici */
-.chart{margin-top:20px;background:var(--carta);border:1px solid var(--pietra);border-radius:var(--r-md);padding:18px 18px 12px}
+.chart{margin-top:20px;overflow-anchor:none;background:var(--carta);border:1px solid var(--pietra);border-radius:var(--r-md);padding:18px 18px 12px}
 .chart h3{font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0}
 .chart .ch-sub{font-size:13px;color:var(--testo-3);margin:2px 0 10px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--testo-2);margin:4px 0 8px}
@@ -180,8 +184,8 @@ svg.viz text{font-family:var(--body);font-variant-numeric:tabular-nums}
 .rail-note{font-size:12.5px;color:var(--testo-3);margin:10px 4px 0}
 .saved{font-size:12.5px;color:var(--testo-3)}
 
-/* ---------- report (solo stampa) ---------- */
-#report{display:none}
+/* ---------- report: fuori schermo finché non si stampa ---------- */
+#report{position:absolute;left:-12000px;top:0;width:210mm;pointer-events:none}
 
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
@@ -206,54 +210,78 @@ svg.viz text{font-family:var(--body);font-variant-numeric:tabular-nums}
   .sec-head h2{font-size:25px}
 }
 
-/* ---------- stampa ---------- */
-@page{size:A4;margin:14mm 14mm 16mm}
+/* ---------- stampa: pagine A4 a misura fissa ---------- */
+@page{size:A4;margin:0}
 @media print{
-  html,body{background:#fff}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
   body > *:not(#report){display:none!important}
-  #report{display:block}
+  #report{position:static!important;left:auto!important;width:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-.rp{font-family:var(--body);color:var(--inchiostro);font-size:10.5pt;line-height:1.45}
-.rp-page{break-after:page;position:relative}
-.rp-page:last-child{break-after:auto}
-.rp-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--pietra);padding-bottom:8px;margin-bottom:18px;font-size:9pt;color:var(--testo-2)}
-.rp-head img{height:34px}
-.rp-int{background:var(--inchiostro);color:#fff;border-radius:999px;padding:2px 10px;font-weight:600;font-size:8.5pt}
-.rp h1{font-family:var(--display);font-size:34pt;line-height:1;letter-spacing:-.025em;font-weight:800;margin:6mm 0 3mm}
-.rp h2{font-family:var(--display);font-size:17pt;margin:0 0 3mm}
-.rp h3{font-family:var(--display);font-size:12pt;font-weight:600;margin:6mm 0 2mm}
+.rp{font-family:var(--body);color:var(--inchiostro);font-size:10pt;line-height:1.45;background:#fff}
+.rp-page{width:210mm;height:296.5mm;padding:12mm 15mm 10mm;display:flex;flex-direction:column;overflow:hidden;break-after:page;page-break-after:always;background:#fff;box-sizing:border-box}
+.rp-page:last-child{break-after:auto;page-break-after:auto}
+.rp-body{flex:1 1 auto;min-height:0;overflow:hidden}
+.rp-head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:6mm;padding-bottom:3mm;margin-bottom:7mm;border-bottom:.3mm solid var(--pietra);font-size:8.5pt;color:var(--testo-2)}
+.rp-head img{height:11mm;width:auto}
+.rp-head .rp-h-r{text-align:right;line-height:1.35}
+.rp-head .rp-h-r b{display:block;color:var(--inchiostro);font-weight:600;font-size:9pt}
+.rp-int{display:inline-block;background:var(--inchiostro);color:#fff;border-radius:999px;padding:.6mm 3mm;font-weight:600;font-size:8pt;margin-top:1mm}
+.rp-foot{flex:none;margin-top:4mm;padding-top:2.5mm;border-top:.3mm solid var(--pietra);font-size:8pt;color:var(--testo-3);display:flex;justify-content:space-between;gap:8mm}
+.rp-foot em{font-style:normal;color:var(--testo-2)}
+.rp h1{font-family:var(--display);font-size:38pt;line-height:.98;letter-spacing:-.03em;font-weight:800;margin:0 0 4mm}
+.rp h2{font-family:var(--display);font-size:20pt;line-height:1.1;letter-spacing:-.015em;margin:0 0 2mm}
+.rp h3{font-family:var(--display);font-size:11.5pt;font-weight:600;margin:7mm 0 2.5mm}
 .rp p{margin:0 0 3mm}
-.rp .lead{font-size:11.5pt;color:var(--testo-2);max-width:150mm}
-.rp-cover-logo{height:34mm;margin:0 0 6mm -2mm}
-.rp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:6mm 0}
-.rp-kpis div{border-top:2px solid var(--inchiostro);padding-top:2mm}
-.rp-kpis b{display:block;font-family:var(--display);font-size:22pt;font-weight:700;line-height:1.1}
-.rp-kpis span{font-size:9pt;color:var(--testo-2)}
-.rp-feat{columns:2;column-gap:8mm;padding-left:4mm;margin:0}
-.rp-feat li{margin-bottom:1.5mm;break-inside:avoid}
-.rp-box{background:var(--tufo);border-radius:3mm;padding:4mm 5mm;font-size:9.5pt;color:var(--testo-2);margin-top:6mm}
-.rp table{border-collapse:collapse;width:100%;font-size:9pt;font-variant-numeric:tabular-nums}
-.rp th,.rp td{padding:1.6mm 2mm;text-align:right;border-bottom:.3mm solid #E7E2D6;white-space:nowrap}
-.rp th{font-weight:500;color:var(--testo-2);vertical-align:bottom}
+.rp .sub{font-family:var(--body);font-size:10pt;color:var(--testo-2);margin:0 0 5mm;font-weight:400}
+.rp .lead{font-size:11pt;color:var(--testo-2);max-width:150mm}
+/* copertina */
+.rp-cover .rp-cover-top{flex:none;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8mm}
+.rp-cover .rp-cover-top img{height:30mm;width:auto;margin-left:-1mm}
+.rp-cover .rp-doc{text-align:right;font-size:9pt;color:var(--testo-2);line-height:1.5}
+.rp-cover .rp-doc b{display:block;font-family:var(--display);font-size:12pt;color:var(--inchiostro);font-weight:600}
+.rp-stones{display:grid;grid-template-columns:repeat(12,1fr);gap:1.6mm;margin:7mm 0 1.5mm}
+.rp-stones div{position:relative;height:17mm;border:.35mm solid var(--pietra);overflow:hidden;background:#fff}
+.rp-stones div:nth-child(4n+1){border-radius:3mm 2mm 2.6mm 1.8mm}.rp-stones div:nth-child(4n+2){border-radius:2mm 3mm 1.8mm 2.8mm}
+.rp-stones div:nth-child(4n+3){border-radius:2.6mm 1.8mm 3mm 2mm}.rp-stones div:nth-child(4n){border-radius:1.8mm 2.6mm 2mm 3mm}
+.rp-stones div.off{border-style:dashed;background:repeating-linear-gradient(135deg,transparent 0 1.6mm,rgba(180,172,154,.2) 1.6mm 1.9mm)}
+.rp-stones i{position:absolute;left:0;right:0;bottom:0;background:var(--inchiostro)}
+.rp-stlab{display:grid;grid-template-columns:repeat(12,1fr);gap:1.6mm;text-align:center;font-size:7.5pt;line-height:1.25}
+.rp-stlab span{display:block;color:var(--testo-3)}
+.rp-stlab .off{color:#C9C2B2}
+.rp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:6mm 0 0}
+.rp-kpis div{border-top:.6mm solid var(--inchiostro);padding-top:2mm}
+.rp-kpis b{display:block;font-family:var(--display);font-size:20pt;font-weight:700;line-height:1.1}
+.rp-kpis span{font-size:8.5pt;color:var(--testo-2)}
+.rp-res{display:flex;gap:4mm;margin-top:3mm}
+.rp-res div{flex:1;background:var(--inchiostro);color:#F3F1EC;border-radius:3.5mm 2.5mm 4mm 2mm;padding:3.5mm 4.5mm}
+.rp-res span{font-size:8.5pt;color:#C9C4BA;display:flex;align-items:center;gap:2mm}
+.rp-res i{width:2.6mm;height:2.6mm;border-radius:50%;display:inline-block}
+.rp-res b{display:block;font-family:var(--display);font-size:19pt;font-weight:700;line-height:1.15;margin-top:.5mm}
+.rp-res small{font-size:8pt;color:#B9B4AA}
+.rp-feat{columns:2;column-gap:8mm;padding-left:4mm;margin:0;font-size:9.5pt}
+.rp-feat li{margin-bottom:1.2mm;break-inside:avoid}
+/* tabelle e blocchi */
+.rp table{border-collapse:collapse;width:100%;font-size:8.8pt;font-variant-numeric:tabular-nums}
+.rp th,.rp td{padding:1.5mm 2mm;text-align:right;border-bottom:.25mm solid #E7E2D6;white-space:nowrap}
+.rp th{font-weight:500;color:var(--testo-2);vertical-align:bottom;font-size:8.2pt}
 .rp th.grp{text-align:center;color:var(--inchiostro);font-weight:600;border-bottom:.6mm solid var(--c)}
 .rp td:first-child,.rp th:first-child{text-align:left}
 .rp td.det{text-align:left;white-space:normal;color:var(--testo-2)}
-.rp tfoot td,.rp tr.res td{font-weight:700;border-top:.4mm solid var(--inchiostro);border-bottom:0}
-.rp .gross{display:flex;gap:6mm;margin:5mm 0}
+.rp tbody tr:nth-child(even) td{background:#FAF9F6}
+.rp tfoot td,.rp tr.res td{font-weight:700;border-top:.4mm solid var(--inchiostro);border-bottom:0;background:#fff!important}
+.rp tr.strong td{font-weight:600}
+.rp .gross{display:flex;gap:4mm;margin:2mm 0 0}
 .rp .gross div{flex:1;border:.3mm solid var(--pietra);border-radius:3mm;padding:3mm 4mm}
-.rp .gross span{font-size:9pt;color:var(--testo-2);display:flex;align-items:center;gap:2mm}
-.rp .gross i{width:3mm;height:3mm;border-radius:1mm;display:inline-block}
-.rp .gross b{font-family:var(--display);font-size:18pt;font-weight:700}
-.rp .chart{border:0;padding:0;margin-top:5mm;break-inside:avoid}
-.rp .legend{font-size:9pt}
-.rp ul.lim{padding-left:4mm;font-size:9.5pt;color:var(--testo-2)}
-.rp ul.lim li{margin-bottom:1.5mm}
-.rp-warn{border:.4mm solid var(--inchiostro);border-radius:3mm;padding:3.5mm 5mm;font-size:9.5pt;margin-top:5mm;break-inside:avoid}
-.rp-short{margin-top:5mm;font-size:8.5pt;color:var(--testo-2);font-style:italic}
-.rp-short + .rp-foot{margin-top:1.5mm}
-.rp-foot{margin-top:5mm;font-size:8.5pt;color:var(--testo-3);border-top:.3mm solid var(--pietra);padding-top:2mm;display:flex;justify-content:space-between}
-.rp .wf-row{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.rp .gross span{font-size:8.5pt;color:var(--testo-2);display:flex;align-items:center;gap:2mm}
+.rp .gross i{width:2.6mm;height:2.6mm;border-radius:.8mm;display:inline-block}
+.rp .gross b{font-family:var(--display);font-size:16pt;font-weight:700}
+.rp .chart{border:0;padding:0;margin:0;background:none}
+.rp .legend{font-size:8.5pt;margin:0 0 1mm}
+.rp ul.lim{padding-left:4.5mm;font-size:9.5pt;color:var(--testo-2);margin:0}
+.rp ul.lim li{margin-bottom:2mm}
+.rp-warn{border:.4mm solid var(--inchiostro);border-radius:3mm;padding:3.5mm 5mm;font-size:9.2pt;line-height:1.45;margin-top:7mm;break-inside:avoid}
+.rp-note{font-size:9.5pt;color:var(--testo-2);margin-top:6mm}
 </style>
 </head>
 <body>
@@ -346,7 +374,7 @@ function blankState(){
       {id:uid(), name:"Prodotti di consumo", method:"mese", amount:0},
       {id:uid(), name:"Assicurazione e amministrazione", method:"fisso", amount:0}
     ],
-    fees:{mgmt:15, mgmtBase:"gross", dist:14.625, tax:21},
+    fees:{mgmt:15, mgmtBase:"gross", dist:14.625, tax:21, tsog:0, tsogCap:null},
     projection:{seasons:3, avvio:false, avvioOcc:70, avvioRate:90, growthRate:4, growthOcc:2, growthCost:2, overrides:{}},
     internal:{costs:[
       {id:uid(), name:"Check-in e accoglienza", method:"soggiorno", amount:0},
@@ -359,7 +387,7 @@ function blankState(){
 function exampleState(){
   const s = blankState();
   const a = s.scenarios[0].id, b = uid();
-  s.property = {name:"Villa in pietra pugliese", location:"Castellana Grotte (BA)", owner:"Francesco Pacello", address:"",
+  s.property = {name:"Villa in pietra pugliese", location:"Castellana Grotte (BA)", owner:"Mario Rossi", address:"",
     features:["Villa indipendente in pietra pugliese e finiture curate","Piscina privata e giardino","Ingresso privato e parcheggio esterno","Cucina esterna e cucina in veranda","Camera matrimoniale king size","Aria condizionata caldo/freddo e finestre antirumore","Impianto fotovoltaico","Posizione strategica tra Castellana Grotte, Alberobello e Putignano, con accesso alle località costiere"].join("\n")};
   s.scenarios = [{id:a, guests:2, pdf:true},{id:b, guests:4, pdf:true}];
   const occ = {4:20,5:30,6:50,7:98,8:97,9:80,10:50};
@@ -484,8 +512,14 @@ function compute(s){
     const occ = effOcc(s, m.mo);
     const sold = avail*occ/100;
     const rates = {}, rev = {};
-    S.scenarios.forEach(sc=>{ rates[sc.id] = effRate(s, sc.id, m.mo); rev[sc.id] = sold*rates[sc.id]; });
-    return {...m, blocked, avail, occ, sold, rates, rev};
+    const incasso = {}, tsog = {};
+    S.scenarios.forEach(sc=>{
+      rates[sc.id] = effRate(s, sc.id, m.mo);
+      incasso[sc.id] = sold*rates[sc.id];
+      tsog[sc.id] = sold*sc.guests*num(S.fees.tsog)*tsogFactor();
+      rev[sc.id] = incasso[sc.id] - tsog[sc.id];
+    });
+    return {...m, blocked, avail, occ, sold, rates, rev, incasso, tsog};
   });
   const days = months.reduce((t,m)=>t+m.days,0);
   const avail = months.reduce((t,m)=>t+m.avail,0);
@@ -505,11 +539,18 @@ function compute(s){
     const residuo = g - mgmt - dist - costsTotal - tax;
     const ours = S.internal.costs.map(c=>({id:c.id, value:costValue(c,ctx,x.guests), detail:costDetail(c,ctx,x.guests)}));
     const oursTotal = ours.reduce((t,c)=>t+c.value,0);
-    sc[x.id] = {gross:g, costs, costsTotal, mgmt, dist, tax, residuo, ours, oursTotal, margin:mgmt-oursTotal,
+    const tsogTot = months.reduce((t,m)=>t+m.tsog[x.id],0);
+    sc[x.id] = {gross:g, tsog:tsogTot, incasso:g+tsogTot, costs, costsTotal, mgmt, dist, tax, residuo, ours, oursTotal, margin:mgmt-oursTotal,
       adr: sold>0 ? g/sold : 0};
   });
   return {s, f, months, days, avail, sold, stays, occAvg: avail>0 ? sold/avail*100 : 0, sc, year:startYear()+s};
 }
+/* quota delle notti vendute su cui si paga la tassa (limite di notti per soggiorno) */
+function tsogFactor(){
+  const cap = num(S.fees.tsogCap), st = num(S.avgStay);
+  return (cap>0 && st>cap) ? cap/st : 1;
+}
+const hasTsog = () => num(S.fees.tsog) > 0;
 function allSeasons(){ const n = Number(S.projection.seasons)||1; return Array.from({length:n},(_,i)=>compute(i)); }
 
 /* =========================================================
@@ -585,6 +626,15 @@ function waterfall({w=720,h=270,steps,color}){
   return `<svg class="viz" viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
 }
 function wfSteps(r){
+  if (r.tsog > 0) return [
+    {label:"Incasso totale", value:r.incasso, type:"total"},
+    {label:"Tassa di soggiorno", value:r.tsog, type:"neg"},
+    {label:"Gestione Enjoy Puglia", value:r.mgmt, type:"neg"},
+    {label:"Distribuzione e commissioni", value:r.dist, type:"neg"},
+    {label:"Costi della struttura", value:r.costsTotal, type:"neg"},
+    {label:"Cedolare secca", value:r.tax, type:"neg"},
+    {label:"Residuo stimato", value:r.residuo, type:"result"}
+  ];
   return [
     {label:"Ricavi lordi", value:r.gross, type:"total"},
     {label:"Gestione Enjoy Puglia", value:r.mgmt, type:"neg"},
@@ -606,6 +656,8 @@ function methodSelect(bind, val){
 }
 
 function render(){
+  const keepY = window.scrollY;
+  const fa = document.activeElement, keepSel = (fa && typeof fa.selectionStart==="number") ? fa.selectionStart : null, keepFocus = fa && (fa.dataset?.bind || fa.dataset?.ov) ? (fa.dataset.bind ? `[data-bind="${fa.dataset.bind}"]` : `[data-ov="${fa.dataset.ov}"]`) : null;
   const err = periodCheck();
   const app = document.getElementById("app");
   const p = S.property;
@@ -655,9 +707,14 @@ function render(){
     <div class="sec-head"><div><h2>Tariffe e occupazione</h2><p>${S.projection.avvio
       ? `Valori della stagione a regime (${startYear()+B}). La stagione di avvio e le successive si calcolano da qui, nella sezione Proiezione.`
       : `Valori della prima stagione (${startYear()}). Le stagioni successive si calcolano da qui, nella sezione Proiezione.`}</p></div></div>
+    <div class="tsog">
+      <label class="f"><span>Tassa di soggiorno (€ per persona per notte)</span>${inp("fees.tsog",S.fees.tsog,'placeholder="0"')}</label>
+      <label class="f"><span>Notti tassabili al massimo per soggiorno</span>${inp("fees.tsogCap",S.fees.tsogCap,'placeholder="Nessun limite"')}</label>
+      <p class="hint" style="margin:0;align-self:end">Le tariffe che scrivi qui sotto <b>includono</b> la tassa di soggiorno. La tassa viene tolta dall'incasso e versata al Comune: non entra nel calcolo di gestione, commissioni, cedolare e costi in percentuale.</p>
+    </div>
     <div class="tw"><table class="t">
       <thead><tr><th rowspan="2">Mese</th><th rowspan="2">Giorni</th><th rowspan="2">Notti<br>bloccate</th><th rowspan="2">Notti<br>disponibili</th><th rowspan="2">Occupazione<br>%</th><th rowspan="2">Notti<br>stimate</th>${scHead()}</tr>
-      <tr>${S.scenarios.map(()=>`<th>Tariffa €</th><th>Ricavi</th>`).join("")}</tr></thead>
+      <tr>${S.scenarios.map(()=>`<th>Tariffa €<br><span class="muted" style="font-weight:400">tassa inclusa</span></th><th>Ricavi${hasTsog()?"<br>netti":""}</th>`).join("")}</tr></thead>
       <tbody>${refMonths.map(m=>`<tr>
         <td>${MESI[m.mo-1]}${m.partial?` <span class="muted">(parziale)</span>`:""}</td>
         <td class="muted">${m.days}</td>
@@ -668,9 +725,10 @@ function render(){
         ${S.scenarios.map(sc=>`<td class="in">${inp(`ref.rates.${sc.id}.${m.mo}`,(S.ref.rates[sc.id]||{})[m.mo],'aria-label="Tariffa a notte"')}</td><td data-out="rev-${sc.id}-${m.mo}"></td>`).join("")}
       </tr>`).join("")}</tbody>
       <tfoot><tr><td>Totale</td><td data-out="t-days"></td><td></td><td data-out="t-avail"></td><td data-out="t-occ"></td><td data-out="t-sold"></td>
-        ${S.scenarios.map(sc=>`<td data-out="t-adr-${sc.id}" class="muted"></td><td data-out="t-rev-${sc.id}"></td>`).join("")}</tr></tfoot>
+        ${S.scenarios.map(sc=>`<td data-out="t-adr-${sc.id}" class="muted"></td><td data-out="t-rev-${sc.id}"></td>`).join("")}</tr>
+        ${hasTsog()?`<tr class="tsog-row"><td colspan="6">Tassa di soggiorno inclusa nelle tariffe, da versare al Comune</td>${S.scenarios.map(sc=>`<td></td><td data-out="t-tsog-${sc.id}"></td>`).join("")}</tr>`:""}</tfoot>
     </table></div>
-    <p class="hint">Le notti bloccate sono quelle che il proprietario tiene per sé. In fondo alle colonne delle tariffe trovi la tariffa media ottenuta.</p>
+    <p class="hint">Le notti bloccate sono quelle che il proprietario tiene per sé. In fondo alle colonne delle tariffe trovi la tariffa media ottenuta.${hasTsog()?" I ricavi netti sono già senza tassa di soggiorno.":""}</p>
     <div class="chart"><h3>Ricavi lordi per mese</h3><p class="ch-sub" data-out="revSub"></p><div id="chRev"></div></div>
   </section>`;
 
@@ -745,9 +803,13 @@ function render(){
     <label class="f" style="margin-top:16px"><span>Ipotesi e limiti, una per riga</span><textarea data-bind="texts.ipotesi" rows="7">${esc(T.ipotesi)}</textarea></label>
   </section>`;
 
+  document.documentElement.style.minHeight = document.documentElement.scrollHeight + "px";
   app.innerHTML = h;
   fitName();
   updateOutputs();
+  document.documentElement.style.minHeight = "";
+  window.scrollTo(0, keepY);
+  if (keepFocus){ const el = document.querySelector(keepFocus); if (el){ el.focus({preventScroll:true}); if (keepSel!=null && el.setSelectionRange && el.type==="text"){ try{ el.setSelectionRange(keepSel,keepSel); }catch(e){} } } }
 }
 
 function fitName(){ const n = document.querySelector("textarea.name"); if (!n) return; n.style.height = "auto"; n.style.height = n.scrollHeight + "px"; }
@@ -797,6 +859,10 @@ function ovInput(s, kind, id, mo, disabled){
 
 /* aggiornamento dei soli valori calcolati: non tocca gli input */
 function updateOutputs(){
+  const keepY = window.scrollY;
+  try { _updateOutputs(); } finally { if (Math.abs(window.scrollY-keepY) > 1) window.scrollTo(0, keepY); }
+}
+function _updateOutputs(){
   const err = periodCheck();
   const out = {};
   const set = (k,v) => out[k]=v;
@@ -810,7 +876,7 @@ function updateOutputs(){
       S.scenarios.forEach(sc=>set(`rev-${sc.id}-${m.mo}`, eur(m.rev[sc.id])));
     });
     set("t-days", nf(R.days,0)); set("t-avail", nf(R.avail,0)); set("t-occ", pct(R.occAvg)); set("t-sold", nf(R.sold));
-    S.scenarios.forEach(sc=>{ set(`t-rev-${sc.id}`, eur(R.sc[sc.id].gross)); set(`t-adr-${sc.id}`, R.sold>0?"media "+eur0(R.sc[sc.id].adr):""); });
+    S.scenarios.forEach(sc=>{ set(`t-rev-${sc.id}`, eur(R.sc[sc.id].gross)); set(`t-tsog-${sc.id}`, eur(R.sc[sc.id].tsog)); set(`t-adr-${sc.id}`, R.sold>0?"media "+eur0(R.sc[sc.id].incasso/R.sold):""); });
     set("revSub", seasonLabel(baseIdx()) + ", tutti gli scenari. Passa sopra le barre per il valore esatto.");
     [["costs",S.costs,"costs","costsTotal"],["internal.costs",S.internal.costs,"ours","oursTotal"]].forEach(([path,list,key,tot])=>{
       list.forEach((c,i)=>{
@@ -858,7 +924,10 @@ function chartW(el){ return Math.max(320, Math.round(el.clientWidth || 720)); }
 
 function contoTable(R, list){
   const rows = [
-    ["Ricavi lordi", r=>eur(r.gross), "strong"],
+    ...(hasTsog() ? [
+      ["Incasso dalle prenotazioni (tassa di soggiorno inclusa)", r=>eur(r.incasso), ""],
+      [`Tassa di soggiorno, da versare al Comune (${eur(num(S.fees.tsog))} a persona per notte)`, r=>"− "+eur(r.tsog), "neg"]] : []),
+    [hasTsog()?"Ricavi lordi, senza tassa di soggiorno":"Ricavi lordi", r=>eur(r.gross), "strong"],
     [`Gestione Enjoy Puglia (${pct(num(S.fees.mgmt),3).replace(/,?0+%$/,"%")})`, r=>"− "+eur(r.mgmt), "neg"],
     [`Distribuzione e commissioni (${pct(num(S.fees.dist),3).replace(/,?0+%$/,"%")})`, r=>"− "+eur(r.dist), "neg"],
     ["Costi della struttura", r=>"− "+eur(r.costsTotal), "neg"],
@@ -913,7 +982,9 @@ function renderRail(R, all, focus){
     <div class="big">${eur0(r.residuo)}</div>
     <div class="big-sub">${r.gross>0?pct(r.residuo/r.gross*100,1)+" dei ricavi lordi":"Compila tariffe e occupazione"}</div>
     <div class="grp">
-      <div class="rl"><span>Ricavi lordi</span><span>${eur0(r.gross)}</span></div>
+      ${r.tsog>0?`<div class="rl"><span>Incasso, tassa inclusa</span><span>${eur0(r.incasso)}</span></div>
+      <div class="rl"><span>Tassa di soggiorno (al Comune)</span><span>− ${eur0(r.tsog)}</span></div>`:""}
+      <div class="rl"><span>Ricavi lordi${r.tsog>0?" netti":""}</span><span>${eur0(r.gross)}</span></div>
       <div class="rl"><span>Gestione Enjoy Puglia</span><span>− ${eur0(r.mgmt)}</span></div>
       <div class="rl"><span>Distribuzione e commissioni</span><span>− ${eur0(r.dist)}</span></div>
       <div class="rl"><span>Costi della struttura</span><span>− ${eur0(r.costsTotal)}</span></div>
@@ -938,112 +1009,129 @@ function buildReport(kind){
   const list = S.scenarios.filter(sc=>sc.pdf);
   const L = list.length ? list : [S.scenarios[0]];
   const R = compute(baseIdx()), all = allSeasons();
-  const p = S.property, T = S.texts;
+  const p = S.property, T = S.texts, P = S.projection;
   const W = 680;
   const periodTxt = `dal ${fmtDate(S.period.start,false)} al ${fmtDate(S.period.end)}`;
   const today = new Date().toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
-  const head = sub => `<div class="rp-head"><img src="${LOGO}" alt="Enjoy Puglia"><span>${esc(p.name||"Immobile")}${p.location?", "+esc(p.location):""}</span><span>${internal?`<span class="rp-int">Copia interna, non consegnare</span>`:esc(sub)}</span></div>`;
-  const foot = n => `${T.avvertenzaBreve?`<div class="rp-short">${esc(T.avvertenzaBreve)}</div>`:""}<div class="rp-foot"><span>${esc(T.contatti||"Enjoy Puglia")}</span><span>${esc(T.title)}, pagina ${n}</span></div>`;
   const feats = (p.features||"").split("\n").map(x=>x.trim()).filter(Boolean);
   const ipot = (T.ipotesi||"").split("\n").map(x=>x.trim()).filter(Boolean);
   const confTxt = L.length===1 ? `una configurazione di prezzo (${scenName(L[0])})` : `${L.length} configurazioni di prezzo: ${L.map(scenName).join(", ").replace(/, ([^,]*)$/," e $1")}`;
-  let h = "";
+  const placeTxt = [p.location, p.address].filter(Boolean).map(esc).join("<br>");
+  const pages = [];
 
-  // pagina 1
-  h += `<section class="rp-page">
-    ${internal?head(""):""}
-    <img class="rp-cover-logo" src="${LOGO}" alt="Enjoy Puglia">
-    <p style="color:var(--testo-2)">${esc(T.title)}</p>
+  /* copertina e sintesi */
+  const startMo = Number(S.period.start.slice(5,7)), byMo = {}; R.months.forEach(m=>byMo[m.mo]=m);
+  let st = "", sl = "";
+  for (let k=0;k<12;k++){ const mo = (startMo-1+k)%12+1, m = byMo[mo];
+    st += m ? `<div><i style="height:${Math.min(100,m.occ)}%"></i></div>` : `<div class="off"></div>`;
+    sl += m ? `<div>${MESI_B[mo-1]}<span>${nf(m.occ,0)}%</span></div>` : `<div class="off">${MESI_B[mo-1]}<span>&nbsp;</span></div>`; }
+  pages.push({cover:true, body:`
     <h1>${esc(p.name||"Immobile")}</h1>
-    <p class="lead">${esc(p.location)}${p.owner?`<br>Proprietà di ${esc(p.owner)}`:""}${p.address?`<br>${esc(p.address)}`:""}</p>
-    <p class="lead" style="margin-top:5mm">Stima dei ricavi e del residuo stagionale per il periodo ${periodTxt}. Il modello considera ${confTxt}.</p>
+    <p class="lead">${placeTxt}${p.owner?`${placeTxt?"<br>":""}Proprietà di ${esc(p.owner)}`:""}</p>
+    <p class="lead" style="margin-top:4mm">Stima dei ricavi e del residuo stagionale ${periodTxt}. Il modello considera ${confTxt}.</p>
+    <div class="rp-stones">${st}</div><div class="rp-stlab">${sl}</div>
     <div class="rp-kpis">
       <div><b>${nf(R.avail,0)}</b><span>Notti disponibili</span></div>
       <div><b>${pct(R.occAvg)}</b><span>Occupazione media ponderata</span></div>
       <div><b>${nf(R.sold)}</b><span>Notti vendute stimate</span></div>
     </div>
-    ${T.intro?`<p>${esc(T.intro)}</p>`:""}
+    <h3>Residuo stagionale stimato per il proprietario</h3>
+    <div class="rp-res">${L.map(sc=>`<div><span><i style="background:${colorOf(sc.id)}"></i>${scenName(sc)}</span><b>${eur(R.sc[sc.id].residuo)}</b><small>su ${eur(R.sc[sc.id].gross)} di ricavi lordi</small></div>`).join("")}</div>
+    ${T.intro?`<p style="margin-top:7mm">${esc(T.intro)}</p>`:""}
     ${feats.length?`<h3>Caratteristiche valorizzabili</h3><ul class="rp-feat">${feats.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}
-    ${T.avvertenza?`<div class="rp-warn"><b>Documento previsionale.</b> ${esc(T.avvertenza)}</div>`:""}
-    ${T.avvertenzaBreve?`<div class="rp-short">${esc(T.avvertenzaBreve)}</div>`:""}<div class="rp-foot"><span>${esc(T.contatti||"Enjoy Puglia")}</span><span>Documento preparato il ${today}</span></div>
-  </section>`;
+    ${T.avvertenza?`<div class="rp-warn"><b>Documento previsionale.</b> ${esc(T.avvertenza)}</div>`:""}`});
 
-  // pagina 2: tariffe
-  h += `<section class="rp-page">${head("Tariffe, occupazione e ricavi")}
+  /* tariffe, occupazione e ricavi */
+  pages.push({title:"Tariffe, occupazione e ricavi", body:`
     <h2>Tariffe, occupazione e ricavi</h2>
-    <p style="color:var(--testo-2)">${seasonLabel(baseIdx())}, periodo ${periodTxt}.</p>
+    <p class="sub">${seasonLabel(baseIdx())}, ${periodTxt}.${hasTsog()?` Le tariffe includono la tassa di soggiorno di ${eur(num(S.fees.tsog))} a persona per notte${num(S.fees.tsogCap)>0?`, dovuta per un massimo di ${fin(S.fees.tsogCap)} notti per soggiorno`:""}: i ricavi sono indicati al netto della tassa.`:""}</p>
     <table><thead><tr><th rowspan="2">Mese</th><th rowspan="2">Notti<br>disponibili</th><th rowspan="2">Occupazione</th><th rowspan="2">Notti<br>stimate</th>${L.map(sc=>`<th colspan="2" class="grp" style="--c:${colorOf(sc.id)}">${scenName(sc)}</th>`).join("")}</tr>
-      <tr>${L.map(()=>`<th>Tariffa</th><th>Ricavi</th>`).join("")}</tr></thead>
+      <tr>${L.map(()=>`<th>Tariffa</th><th>Ricavi${hasTsog()?" netti":""}</th>`).join("")}</tr></thead>
       <tbody>${R.months.map(m=>`<tr><td>${MESI[m.mo-1]}</td><td>${nf(m.avail,0)}</td><td>${pct(m.occ)}</td><td>${nf(m.sold)}</td>${L.map(sc=>`<td>${eur(m.rates[sc.id])}</td><td>${eur(m.rev[sc.id])}</td>`).join("")}</tr>`).join("")}</tbody>
-      <tfoot><tr><td>Totale</td><td>${nf(R.avail,0)}</td><td>${pct(R.occAvg)}</td><td>${nf(R.sold)}</td>${L.map(sc=>`<td></td><td>${eur(R.sc[sc.id].gross)}</td>`).join("")}</tr></tfoot>
+      <tfoot><tr><td>Totale</td><td>${nf(R.avail,0)}</td><td>${pct(R.occAvg)}</td><td>${nf(R.sold)}</td>${L.map(sc=>`<td></td><td>${eur(R.sc[sc.id].gross)}</td>`).join("")}</tr>
+      ${hasTsog()?`<tr><td colspan="4" style="font-weight:400;color:var(--testo-2);border-top:0">Tassa di soggiorno inclusa nelle tariffe</td>${L.map(sc=>`<td style="border-top:0"></td><td style="font-weight:400;color:var(--testo-2);border-top:0">${eur(R.sc[sc.id].tsog)}</td>`).join("")}</tr>`:""}</tfoot>
     </table>
     <h3>Ricavi lordi stagionali stimati</h3>
     <div class="gross">${L.map(sc=>`<div><span><i style="background:${colorOf(sc.id)}"></i>${scenName(sc)}</span><b>${eur(R.sc[sc.id].gross)}</b></div>`).join("")}</div>
-    <div class="chart"><h3 style="margin-top:0">Ricavi lordi per mese</h3>${groupedBars({w:W,h:200,cats:R.months.map(m=>MESI_B[m.mo-1]),series:L.map(sc=>({name:scenName(sc),color:colorOf(sc.id),vals:R.months.map(m=>m.rev[sc.id])}))})}</div>
-    ${foot(2)}
-  </section>`;
+    <h3>Ricavi lordi per mese</h3>
+    <div class="chart">${groupedBars({w:W,h:230,cats:R.months.map(m=>MESI_B[m.mo-1]),series:L.map(sc=>({name:scenName(sc),color:colorOf(sc.id),vals:R.months.map(m=>m.rev[sc.id])}))})}</div>`});
 
-  // pagina 3: costi e conto economico
+  /* costi e conto economico */
   const f0 = L[0];
-  h += `<section class="rp-page">${head("Costi e residuo")}
+  pages.push({title:"Costi e residuo", body:`
     <h2>Costi della struttura e residuo stimato</h2>
-    <h3>Costi stagionali della proprietà</h3>
+    <p class="sub">${seasonLabel(baseIdx())}.</p>
     <table><thead><tr><th>Voce</th><th style="text-align:left">Criterio di calcolo</th>${L.map(sc=>`<th>${L.length>1?scenName(sc):"Costo stimato"}</th>`).join("")}</tr></thead>
       <tbody>${S.costs.map((c,i)=>`<tr><td>${esc(c.name)}</td><td class="det">${esc(R.sc[f0.id].costs[i].detail)}</td>${L.map(sc=>`<td>${eur(R.sc[sc.id].costs[i].value)}</td>`).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr><td colspan="2">Totale costi della struttura</td>${L.map(sc=>`<td>${eur(R.sc[sc.id].costsTotal)}</td>`).join("")}</tr></tfoot></table>
     <h3>Conto economico stagionale per il proprietario</h3>
     <table>${contoTable(R, L).replace(/class="neg"/g,"")}</table>
-    <div class="chart"><h3 style="margin-top:0">Dai ricavi lordi al residuo</h3>
-      <p style="margin:1mm 0 2mm;font-size:9pt;color:var(--testo-2)">Scenario ${scenName(L[0])}${L.length>1?". Gli altri scenari sono nella tabella qui sopra.":"."}</p>${waterfall({w:W,h:200,steps:wfSteps(R.sc[L[0].id]),color:colorOf(L[0].id)})}</div>
-    ${foot(3)}
-  </section>`;
+    <h3>${hasTsog()?"Dall'incasso al residuo":"Dai ricavi lordi al residuo"}${L.length>1?`, scenario ${scenName(f0)}`:""}</h3>
+    <div class="chart">${waterfall({w:W,h:230,steps:wfSteps(R.sc[f0.id]),color:colorOf(f0.id)})}</div>`});
 
-  // pagina 4: proiezione e ipotesi
-  const P = S.projection;
-  const projTxt = all.length>1 ? `Dalla ${P.avvio?"seconda":"prima"} stagione le tariffe crescono del ${fin(P.growthRate)}% l'anno, l'occupazione di ${fin(P.growthOcc)} punti l'anno e i costi del ${fin(P.growthCost)}% l'anno.${P.avvio?` La prima stagione è di avvio: occupazione al ${fin(P.avvioOcc)}% e tariffe al ${fin(P.avvioRate)}% dei valori a regime.`:""}` : "";
-  let page = 4;
+  /* proiezione */
   if (all.length>1){
-    h += `<section class="rp-page">${head("Proiezione")}
-    <h2>Proiezione sulle prossime stagioni</h2><p style="color:var(--testo-2)">${projTxt}</p>
-    <table>${projTable(all, L)}</table>
-    <div class="chart"><h3 style="margin-top:0">Residuo per il proprietario</h3>${groupedBars({w:W,h:190,labels:true,cats:all.map(a=>seasonLabel(a.s)),series:L.map(sc=>({name:scenName(sc),color:colorOf(sc.id),vals:all.map(a=>a.sc[sc.id].residuo)}))})}</div>
-    ${foot(4)}
-  </section>`;
-    page = 5;
+    const projTxt = `Dalla ${P.avvio?"seconda":"prima"} stagione le tariffe crescono del ${fin(P.growthRate)}% l'anno, l'occupazione di ${fin(P.growthOcc)} punti l'anno e i costi del ${fin(P.growthCost)}% l'anno.${P.avvio?` La prima stagione è di avvio: occupazione al ${fin(P.avvioOcc)}% e tariffe al ${fin(P.avvioRate)}% dei valori a regime.`:""}`;
+    pages.push({title:"Proiezione", body:`
+      <h2>Proiezione sulle prossime stagioni</h2>
+      <p class="sub">${projTxt}</p>
+      <table>${projTable(all, L)}</table>
+      <h3>Residuo per il proprietario, stagione per stagione</h3>
+      <div class="chart">${groupedBars({w:W,h:240,labels:true,cats:all.map(a=>seasonLabel(a.s)),series:L.map(sc=>({name:scenName(sc),color:colorOf(sc.id),vals:all.map(a=>a.sc[sc.id].residuo)}))})}</div>`});
   }
-  h += `<section class="rp-page">${head("Ipotesi e avvertenze")}
-    <h2>Ipotesi, limiti e avvertenze</h2>
-    ${ipot.length?`<h3 style="margin-top:2mm">Ipotesi e limiti</h3><ul class="lim">${ipot.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
-    ${T.nota?`<p style="font-size:9.5pt;color:var(--testo-2)"><b style="color:var(--inchiostro)">Nota di lettura.</b> ${esc(T.nota)}</p>`:""}
-    ${T.avvertenza?`<div class="rp-warn"><b>Documento previsionale.</b> ${esc(T.avvertenza)}</div>`:""}
-    ${foot(page)}
-  </section>`;
 
-  // pagina 5: interno
+  /* ipotesi e avvertenze */
+  pages.push({title:"Ipotesi e avvertenze", body:`
+    <h2>Ipotesi, limiti e avvertenze</h2>
+    <p class="sub">Le condizioni su cui si basano le stime di questo documento.</p>
+    ${ipot.length?`<ul class="lim">${ipot.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${T.nota?`<p class="rp-note"><b style="color:var(--inchiostro)">Nota di lettura.</b> ${esc(T.nota)}</p>`:""}
+    ${T.avvertenza?`<div class="rp-warn"><b>Documento previsionale.</b> ${esc(T.avvertenza)}</div>`:""}`});
+
+  /* margine interno */
   if (internal){
-    h += `<section class="rp-page">${head("")}
+    pages.push({title:"Margine Enjoy Puglia", body:`
       <h2>Margine Enjoy Puglia</h2>
-      <p style="color:var(--testo-2)">Compenso di gestione (${fin(S.fees.mgmt)}% ${S.fees.mgmtBase==="net"?"dei ricavi al netto delle commissioni":"dei ricavi lordi"}) meno i costi interni.</p>
-      <h3>Costi interni, ${seasonLabel(baseIdx()).replace("Stagione ","stagione ")}</h3>
+      <p class="sub">Compenso di gestione (${fin(S.fees.mgmt)}% ${S.fees.mgmtBase==="net"?"dei ricavi al netto delle commissioni":"dei ricavi lordi"}) meno i costi interni.</p>
+      <h3 style="margin-top:2mm">Costi interni, ${seasonLabel(baseIdx()).replace("Stagione ","stagione ")}</h3>
       <table><thead><tr><th>Voce</th><th style="text-align:left">Criterio</th>${S.scenarios.map(sc=>`<th>${scenName(sc)}</th>`).join("")}</tr></thead>
         <tbody>${S.internal.costs.map((c,i)=>`<tr><td>${esc(c.name)}</td><td class="det">${esc(R.sc[S.scenarios[0].id].ours[i].detail)}</td>${S.scenarios.map(sc=>`<td>${eur(R.sc[sc.id].ours[i].value)}</td>`).join("")}</tr>`).join("")}</tbody>
         <tfoot><tr><td colspan="2">Totale costi interni</td>${S.scenarios.map(sc=>`<td>${eur(R.sc[sc.id].oursTotal)}</td>`).join("")}</tr></tfoot></table>
       <h3>Margine per stagione</h3>
       <table>${marginTable(all, S.scenarios).replace(/class="neg"/g,"")}</table>
-      <div class="chart"><h3 style="margin-top:0">Margine Enjoy Puglia per stagione</h3>${groupedBars({w:W,h:220,labels:true,cats:all.map(a=>seasonLabel(a.s)),series:S.scenarios.map(sc=>({name:scenName(sc),color:colorOf(sc.id),vals:all.map(a=>a.sc[sc.id].margin)}))})}</div>
-      ${foot(page+1)}
-    </section>`;
+      <h3>Margine Enjoy Puglia per stagione</h3>
+      <div class="chart">${groupedBars({w:W,h:220,labels:true,cats:all.map(a=>seasonLabel(a.s)),series:S.scenarios.map(sc=>({name:scenName(sc),color:colorOf(sc.id),vals:all.map(a=>a.sc[sc.id].margin)}))})}</div>`});
   }
-  return h;
+
+  const N = pages.length;
+  const badge = internal ? `<span class="rp-int">Copia interna, non consegnare</span>` : "";
+  const foot = n => `<div class="rp-foot"><span>${T.avvertenzaBreve?`<em>${esc(T.avvertenzaBreve)}</em><br>`:""}${esc(T.contatti||"Enjoy Puglia")}</span><span style="white-space:nowrap;align-self:flex-end">Pagina ${n} di ${N}</span></div>`;
+  return pages.map((pg,i)=> pg.cover
+    ? `<section class="rp-page rp-cover"><div class="rp-cover-top"><img src="${LOGO}" alt="Enjoy Puglia"><div class="rp-doc"><b>${esc(T.title)}</b>Preparato il ${today}<br>${badge}</div></div><div class="rp-body"><div class="rp-fit">${pg.body}</div></div>${foot(i+1)}</section>`
+    : `<section class="rp-page"><div class="rp-head"><img src="${LOGO}" alt="Enjoy Puglia"><div class="rp-h-r"><b>${esc(pg.title)}</b>${esc(p.name||"Immobile")}${p.location?", "+esc(p.location):""}${badge?"<br>"+badge:""}</div></div><div class="rp-body"><div class="rp-fit">${pg.body}</div></div>${foot(i+1)}</section>`
+  ).join("");
 }
-function exportPDF(kind){
-  if (periodCheck()){ alert(periodCheck()); return; }
+/* se il contenuto di una pagina è più alto dello spazio disponibile, lo riduce in scala: niente pagine in più */
+function fitReport(){
+  document.querySelectorAll("#report .rp-body").forEach(body=>{
+    const fit = body.firstElementChild; fit.style.zoom = 1;
+    const avail = body.clientHeight, need = fit.scrollHeight;
+    if (need > avail && avail > 0) fit.style.zoom = Math.max(0.55, (avail-2)/need).toFixed(3);
+  });
+}
+async function prepareReport(kind){
   document.getElementById("report").innerHTML = buildReport(kind);
+  try{ await document.fonts.ready; }catch(e){}
+  fitReport();
+}
+async function exportPDF(kind){
+  if (periodCheck()){ alert(periodCheck()); return; }
+  await prepareReport(kind);
   const old = document.title;
   document.title = `${S.texts.title} - ${S.property.name||"Immobile"}${kind==="internal"?" - copia interna":""}`.replace(/[\\/:*?"<>|]/g,"");
   const done = () => { document.title = old; window.removeEventListener("afterprint", done); };
   window.addEventListener("afterprint", done);
-  setTimeout(()=>window.print(), 150);
+  setTimeout(()=>window.print(), 120);
 }
 
 /* =========================================================
@@ -1125,6 +1213,7 @@ document.addEventListener("input", e=>{
     updateOutputs(); persist(); return;
   }
   if (!el.dataset.bind || el.dataset.struct) return;
+  if (el.dataset.bind==="fees.tsog"){ const before = hasTsog(); setPath("fees.tsog", readVal(el)); if (before !== hasTsog()){ render(); persist(); return; } }
   if (el.classList.contains("name")){ el.value = el.value.replace(/\n/g," "); fitName(); }
   setPath(el.dataset.bind, readVal(el));
   updateOutputs(); persist();
@@ -1193,7 +1282,7 @@ function markNav(){
 }
 addEventListener("scroll", markNav, {passive:true});
 let rz; addEventListener("resize", ()=>{ clearTimeout(rz); rz = setTimeout(()=>{fitName();updateOutputs();}, 150); });
-addEventListener("beforeprint", ()=>{ if (!document.getElementById("report").innerHTML) document.getElementById("report").innerHTML = buildReport("owner"); });
+addEventListener("beforeprint", ()=>{ if (!document.getElementById("report").innerHTML){ document.getElementById("report").innerHTML = buildReport("owner"); fitReport(); } });
 
 /* avvio */
 (function init(){
